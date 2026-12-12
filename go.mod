@@ -1,4 +1,4 @@
-module github.com/mjl-/sherpats
+module xmjl.nl/sherpats
 
 go 1.12
 
