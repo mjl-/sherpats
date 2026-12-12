@@ -8,7 +8,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/mjl-/sherpadoc"
+	"xmjl.nl/sherpadoc"
 )
 
 // Keywords in Typescript, from https://github.com/microsoft/TypeScript/blob/master/doc/spec.md.
@@ -143,9 +143,9 @@ func (t nullableType) TypescriptType() string {
 
 func (t arrayType) TypescriptType() string {
 	if isBaseOrIdent(t.Type) {
-		return t.Type.TypescriptType() + "[] | null"
+		return t.Type.TypescriptType() + "[]"
 	}
-	return "(" + t.Type.TypescriptType() + ")[] | null"
+	return "(" + t.Type.TypescriptType() + ")[]"
 }
 
 func (t objectType) TypescriptType() string {

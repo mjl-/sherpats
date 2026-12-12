@@ -33,11 +33,11 @@ type Function struct {
 //
 // Production rules:
 //
-// 	basictype := "bool" | "int8", "uint8" | "int16" | "uint16" | "int32" | "uint32" | "int64" | "uint64" | "int64s" | "uint64s" | "float32" | "float64" | "string" | "timestamp"
-// 	array := "[]"
-// 	map := "{}"
-// 	identifier := [a-zA-Z][a-zA-Z0-9]*
-// 	type := "nullable"? ("any" | basictype | identifier | array type | map type)
+//	basictype := "bool" | "int8", "uint8" | "int16" | "uint16" | "int32" | "uint32" | "int64" | "uint64" | "int64s" | "uint64s" | "float32" | "float64" | "string" | "timestamp"
+//	array := "[]"
+//	map := "{}"
+//	identifier := [a-zA-Z][a-zA-Z0-9]*
+//	type := "nullable"? ("any" | basictype | identifier | array type | map type)
 //
 // It is not possible to have inline structs in an Arg. Those must be encoded as a
 // named type.
@@ -61,24 +61,28 @@ type Field struct {
 	Typewords []string
 }
 
+type IntValue struct {
+	Name  string
+	Value int64
+	Docs  string
+}
+
 // Ints is a type representing an enum with integers as types.
 type Ints struct {
 	Name   string
 	Docs   string
-	Values []struct {
-		Name  string
-		Value int
-		Docs  string
-	}
+	Values []IntValue
+}
+
+type StringValue struct {
+	Name  string
+	Value string
+	Docs  string
 }
 
 // Strings is a type representing an enum with strings as values.
 type Strings struct {
 	Name   string
 	Docs   string
-	Values []struct {
-		Name  string
-		Value string
-		Docs  string
-	}
+	Values []StringValue
 }
